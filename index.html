@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>006 Total Car Care Workshop — Your Car, Our Care | Saddu, Raipur</title>
+<meta name="description" content="006 Total Car Care Workshop, Saddu Raipur — one stop solution for all your car needs: engine diagnostic, AC repair, mechanical & electrical work, denting-painting, car wash & detailing. Your car, our care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070707; --panel:#0e0e0e; --panel2:#131313;
+  --red:#e10600; --red2:#ff2b1f;
+  --white:#f4f1ea; --grey:#a39d93; --line:rgba(244,241,234,.14);
+  --bebas:'Bebas Neue','Arial Narrow Bold','Impact',sans-serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100dvh}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:var(--red)}
+section{scroll-margin-top:70px;position:relative}
+.wrap{padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)}
+
+/* ---------- grain + progress + cursor ---------- */
+.grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3000;opacity:.055}
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:4000}
+#cursorDot,#cursorRing{position:fixed;top:0;left:0;pointer-events:none;z-index:5000;border-radius:50%;transform:translate(-50%,-50%)}
+#cursorDot{width:7px;height:7px;background:var(--red)}
+#cursorRing{width:36px;height:36px;border:1.5px solid rgba(244,241,234,.55);transition:width .25s,height .25s,border-color .25s}
+#cursorRing.grow{width:64px;height:64px;border-color:var(--red)}
+@media(hover:none){#cursorDot,#cursorRing{display:none}}
+
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;background:#000;z-index:6000;overflow:hidden;display:flex;flex-direction:column}
+#intro.done{transform:translateY(-101%);transition:transform .95s cubic-bezier(.76,0,.24,1)}
+.intro-top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--grey)}
+.intro-top b{color:#fff;font-weight:700}.intro-top b em{font-style:normal;color:var(--red)}
+.intro-word{position:absolute;top:44%;left:0;transform:translateY(-50%);font-family:var(--bebas);font-size:clamp(7rem,24vw,24rem);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.10);white-space:nowrap;line-height:1;z-index:1}
+.intro-stage{position:absolute;inset:0;z-index:3}
+.speedline{position:absolute;left:100%;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0}
+.intro-stage.run .speedline{animation:streak .5s linear infinite}
+@keyframes streak{0%{transform:translateX(0);opacity:0}15%{opacity:.8}100%{transform:translateX(-140vw);opacity:0}}
+#introCarWrap{position:absolute;left:0;bottom:19%;width:min(940px,94vw);will-change:transform;transform:translateX(-120vw)}
+#introCarWrap .carimg{width:100%;position:relative;z-index:3;animation:vibe .07s linear infinite alternate}
+@keyframes vibe{from{margin-bottom:0}to{margin-bottom:2px}}
+#introCarWrap .ghost{position:absolute;inset:0;width:100%;z-index:1;opacity:.28;filter:blur(7px);transform:translateX(-46px)}
+#introCarWrap .ghost.g2{opacity:.15;transform:translateX(-96px)}
+.headbeam{position:absolute;right:-6%;top:52%;width:340px;height:110px;z-index:2;background:linear-gradient(90deg,rgba(255,238,170,.34),transparent 75%);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);filter:blur(3px)}
+.intro-road{position:absolute;left:0;right:0;bottom:17.5%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75) 20%,rgba(255,255,255,.75) 80%,transparent);z-index:2}
+.intro-road::after{content:"";position:absolute;left:0;right:0;top:14px;height:8px;background:repeating-linear-gradient(90deg,rgba(244,241,234,.55) 0 70px,transparent 70px 150px);animation:roadmove .28s linear infinite}
+@keyframes roadmove{from{background-position-x:0}to{background-position-x:-150px}}
+.intro-bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:20px clamp(20px,5vw,64px) 26px;display:flex;align-items:flex-end;gap:26px}
+.speedo-box{font-family:var(--mono);min-width:150px}
+.speedo-box .num{font-size:34px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.speedo-box .lbl{font-size:10px;letter-spacing:.3em;color:var(--grey);margin-top:5px}
+.speedo-box .num.red{color:var(--red2)}
+.intro-bar{flex:1;height:3px;background:rgba(244,241,234,.15);margin-bottom:12px;overflow:hidden}
+.intro-bar i{display:block;height:100%;width:0;background:var(--red)}
+#skipIntro{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--grey);border:1px solid var(--line);padding:12px 20px;transition:.3s;background:rgba(0,0,0,.5)}
+#skipIntro:hover{color:#fff;border-color:var(--red);background:var(--red)}
+.intro-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+#intro.flash .intro-flash{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,72px);transform:translateY(-110%);transition:transform .8s cubic-bezier(.16,1,.3,1),background .35s,border-color .35s;border-bottom:1px solid transparent}
+body.loaded nav{transform:translateY(0);transition-delay:.55s}
+nav.scrolled{background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo{font-family:var(--bebas);font-size:30px;letter-spacing:.08em;line-height:1}
+.logo em{font-style:normal;color:var(--red)}
+.logo small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.42em;color:var(--grey);margin-top:3px}
+.nav-links{display:flex;gap:34px;font-family:var(--mono);font-size:11px;letter-spacing:.22em}
+.nav-links a{position:relative;padding:6px 0;color:#d8d3c8}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--red);transition:width .35s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.nav-phone{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--grey)}
+.nav-phone b{color:#fff}
+#burger{display:none;flex-direction:column;gap:6px;padding:8px}
+#burger span{width:26px;height:2px;background:#fff;transition:.3s}
+#mobileMenu{position:fixed;inset:0;background:#050505;z-index:1500;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,60px);clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
+#mobileMenu.open{clip-path:inset(0 0 0% 0)}
+#mobileMenu a{font-family:var(--bebas);font-size:clamp(3rem,13vw,5rem);line-height:1.08;border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
+#mobileMenu a small{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.3em}
+#closeMenu{position:absolute;top:20px;right:24px;font-family:var(--mono);font-size:12px;letter-spacing:.25em;border:1px solid var(--line);padding:12px 18px}
+
+/* ---------- buttons / labels ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;padding:19px 34px;background:var(--red);color:#fff;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:.3s;text-transform:uppercase}
+.btn:hover{background:#fff;color:#000;transform:translateY(-3px)}
+.btn.ghostb{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(244,241,234,.5)}
+.btn.ghostb:hover{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #fff}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--red2);display:flex;align-items:center;gap:14px;text-transform:uppercase}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--red)}
+.eyebrow .dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#000}
+.hero-bg{position:absolute;inset:-12% 0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;will-change:transform}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.12) 34%,rgba(0,0,0,.55) 68%,#070707 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0%,transparent 55%)}
+.hero-content{position:relative;z-index:2;padding:150px clamp(20px,5vw,72px) 30px}
+.hero h1{font-family:var(--bebas);font-size:clamp(5.2rem,17vw,17rem);line-height:.86;letter-spacing:.005em;margin-top:18px;text-transform:uppercase}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .line>span{display:block;transform:translateY(115%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+body.loaded .hero h1 .line:nth-child(1)>span{transform:translateY(0);transition-delay:.75s}
+body.loaded .hero h1 .line:nth-child(2)>span{transform:translateY(0);transition-delay:.9s}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--white)}
+.hero h1 .redword{color:var(--red)}
+.hero-sub{max-width:560px;margin-top:26px;font-size:clamp(1rem,1.5vw,1.16rem);line-height:1.65;color:#ddd8cd;font-weight:500}
+.hero-sub b{color:#fff}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+.fade-item{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+body.loaded .fade-item{opacity:1;transform:none}
+body.loaded .d1{transition-delay:1.15s}body.loaded .d2{transition-delay:1.3s}body.loaded .d3{transition-delay:1.45s}
+.hero-side{position:absolute;right:26px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.4em;color:rgba(244,241,234,.7);white-space:nowrap}
+.hero-stats{position:relative;z-index:2;margin-top:52px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.hero-stats div{padding:22px clamp(16px,3vw,40px);border-right:1px solid var(--line)}
+.hero-stats div:last-child{border-right:none}
+.hero-stats .big{font-family:var(--bebas);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1}
+.hero-stats .big em{font-style:normal;color:var(--red)}
+.hero-stats .small{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--grey);margin-top:6px;text-transform:uppercase}
+.scroll-hint{position:absolute;bottom:118px;right:clamp(20px,5vw,72px);z-index:2;width:54px;height:54px;border:1px solid rgba(244,241,234,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;animation:bounce 1.8s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ---------- marquee ---------- */
+.marquee-strip{background:var(--red);color:#fff;overflow:hidden;padding:14px clamp(16px,4vw,48px);border-top:2px solid #000;border-bottom:2px solid #000;position:relative;z-index:5;}
+.marquee-track{display:flex;width:max-content;animation:marq 26s linear infinite}
+.marquee-track span{font-family:var(--bebas);font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:.06em;padding:0 22px;white-space:nowrap}
+.marquee-track span i{font-style:normal;opacity:.55;padding-right:22px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- generic sections ---------- */
+.sec{padding-top:clamp(90px,11vw,150px);padding-bottom:clamp(90px,11vw,150px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head h2{font-family:var(--bebas);font-size:clamp(3.4rem,9vw,8.5rem);line-height:.88;text-transform:uppercase;margin-top:16px}
+.sec-head h2 .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
+.sec-head h2 .r{color:var(--red)}
+.sec-note{max-width:340px;color:var(--grey);font-size:.98rem;line-height:1.65}
+.rv{opacity:0;transform:translateY(48px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-56px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.rv-r{opacity:0;transform:translateX(56px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.rv-l.in,.rv-r.in{opacity:1;transform:none}
+
+/* ---------- services ---------- */
+#services{background:var(--black)}
+.service{border-top:1px solid var(--line)}
+.service:last-child{border-bottom:1px solid var(--line)}
+.service-head{width:100%;display:grid;grid-template-columns:70px 1fr auto auto;align-items:center;gap:20px;padding:30px 6px;text-align:left;transition:.35s}
+.service-head:hover{background:#0d0d0d}
+.service-head:hover .s-title{transform:translateX(12px);color:#fff}
+.service-head:hover .s-num{color:var(--red)}
+.s-num{font-family:var(--mono);font-size:12px;color:var(--grey);letter-spacing:.2em;transition:.3s}
+.s-title{font-family:var(--bebas);font-size:clamp(1.9rem,4.4vw,3.6rem);letter-spacing:.03em;line-height:1;color:#cfcabf;transition:.35s;text-transform:uppercase}
+.s-tags{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--grey);margin-top:8px;text-transform:uppercase}
+.s-price{font-family:var(--mono);font-size:12px;color:var(--grey);letter-spacing:.1em;white-space:nowrap}
+.s-price b{color:#fff;font-size:15px}
+.s-plus{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300;transition:.4s;flex:none}
+.service.open .s-plus{transform:rotate(45deg);background:var(--red);border-color:var(--red)}
+.service-body{max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.16,1,.3,1)}
+.service.open .service-body{max-height:950px}
+.service-body-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);padding:8px 6px 42px 90px}
+.service-body-inner .imgbox{overflow:hidden;position:relative;min-height:260px}
+.service-body-inner .imgbox img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.service.open .imgbox img{transform:scale(1.06)}
+.service-body-inner p{color:#c9c3b6;line-height:1.75;font-size:1.02rem;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chips span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;border:1px solid var(--line);padding:8px 13px;color:#d8d3c8;text-transform:uppercase}
+.s-book{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--red2);border-bottom:1px solid var(--red);padding-bottom:4px}
+
+/* ---------- manifesto ---------- */
+.manifesto{min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#000}
+.manifesto-bg{position:absolute;inset:-14% 0;z-index:0}
+.manifesto-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.manifesto-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#070707 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.72) 80%,#070707 100%)}
+.manifesto-inner{position:relative;z-index:2;padding:120px clamp(20px,6vw,90px);width:100%}
+.manifesto-inner .cap{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--red2);margin-bottom:30px}
+#manifestoText{font-family:var(--bebas);font-size:clamp(2.6rem,7.2vw,7rem);line-height:1.02;max-width:1200px;text-transform:uppercase}
+#manifestoText .w{opacity:.13;transition:opacity .25s linear}
+#manifestoText .w.on{opacity:1}
+#manifestoText .w.rd{color:var(--red)}
+
+/* ---------- process ---------- */
+#process{background:#0a0a0a}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.step{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:38px 28px 46px;min-height:340px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:background .4s}
+.step:hover{background:#111}
+.step .no{font-family:var(--bebas);font-size:6.2rem;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.4);transition:.4s}
+.step:hover .no{-webkit-text-stroke:1.5px var(--red)}
+.step h3{font-family:var(--bebas);font-size:1.9rem;letter-spacing:.06em;margin:26px 0 12px;text-transform:uppercase}
+.step p{color:var(--grey);line-height:1.65;font-size:.95rem}
+.step .time{margin-top:auto;padding-top:24px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--red2)}
+
+/* ---------- workshop / why ---------- */
+.why{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.why-img{position:relative;overflow:hidden;min-height:540px}
+.why-img .ph{position:absolute;inset:-10% 0}
+.why-img .ph img{width:100%;height:100%;object-fit:cover}
+.why-img .badge{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);border-left:4px solid var(--red);padding:16px 20px}
+.why-img .badge .t{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--red2)}
+.why-img .badge .v{font-weight:800;font-size:1.05rem;margin-top:5px}
+.why-txt h2{font-family:var(--bebas);font-size:clamp(3rem,6.5vw,6rem);line-height:.9;text-transform:uppercase;margin:16px 0 22px}
+.why-txt h2 .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
+.why-txt>p{color:var(--grey);line-height:1.75;max-width:540px}
+.checklist{margin:30px 0 6px}
+.checklist li{list-style:none;display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600}
+.checklist li::before{content:"✓";flex:none;width:26px;height:26px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.checklist li small{display:block;color:var(--grey);font-weight:500;margin-top:4px;line-height:1.55}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(60px,8vw,100px);border:1px solid var(--line)}
+.counters div{padding:34px 22px;text-align:center;border-right:1px solid var(--line)}
+.counters div:last-child{border-right:none}
+.counters .cv{font-family:var(--bebas);font-size:clamp(2.4rem,5vw,4rem);line-height:1}
+.counters .cv em{font-style:normal;color:var(--red)}
+.counters .cl{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--grey);margin-top:8px;text-transform:uppercase;line-height:1.6}
+
+/* ---------- brands ---------- */
+#brands{background:#000}
+.brand-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:24px;padding:24px 8px;border-top:1px solid var(--line);position:relative;overflow:hidden;transition:.35s;cursor:pointer}
+.brand-row:last-child{border-bottom:1px solid var(--line)}
+.brand-row::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.76,0,.24,1);z-index:0}
+.brand-row:hover::before{transform:scaleY(1)}
+.brand-row>*{position:relative;z-index:1}
+.brand-row .bn{font-family:var(--bebas);font-size:clamp(1.8rem,4vw,3.2rem);letter-spacing:.08em;line-height:1;transition:.35s}
+.brand-row:hover .bn{transform:translateX(14px)}
+.brand-row .bs{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--grey);text-transform:uppercase;transition:.35s}
+.brand-row:hover .bs{color:rgba(255,255,255,.85)}
+.brand-row .bar{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--grey)}
+.brand-row:hover .bar{color:#fff}
+
+/* ---------- gallery ---------- */
+#gallery{background:#0a0a0a}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:12px}
+.gal-item{position:relative;overflow:hidden;cursor:pointer;background:#111}
+.gal-item.big{grid-column:span 2;grid-row:span 2}
+.gal-item.wide{grid-column:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .6s;filter:saturate(.92)}
+.gal-item:hover img{transform:scale(1.09);filter:saturate(1.15)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:flex-end;transform:translateY(10px);opacity:.85;transition:.4s}
+.gal-item:hover figcaption{transform:none;opacity:1}
+.gal-item figcaption .gt{font-weight:800;font-size:.95rem;letter-spacing:.02em}
+.gal-item figcaption .gm{font-family:var(--mono);font-size:9px;letter-spacing:.26em;color:var(--red2);display:block;margin-bottom:5px}
+.gal-item figcaption .gp{font-family:var(--bebas);font-size:1.7rem;color:rgba(255,255,255,.85)}
+
+/* ---------- pricing ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line);padding:42px 34px;display:flex;flex-direction:column;background:var(--panel);position:relative;transition:.4s}
+.plan:hover{transform:translateY(-8px);border-color:rgba(244,241,234,.45)}
+.plan.featured{background:var(--red);border-color:var(--red);color:#fff}
+.plan .ptag{position:absolute;top:-14px;left:30px;background:#fff;color:#000;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.24em;padding:7px 14px}
+.plan.featured .ptag{background:#000;color:#fff}
+.plan .pname{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--grey)}
+.plan.featured .pname{color:rgba(255,255,255,.8)}
+.plan .pprice{font-family:var(--bebas);font-size:4.4rem;line-height:1;margin:18px 0 4px}
+.plan .pprice small{font-size:1.3rem;vertical-align:top}
+.plan .ptime{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase}
+.plan.featured .ptime{color:rgba(255,255,255,.85)}
+.plan ul{margin:28px 0 34px;flex:1}
+.plan li{list-style:none;padding:11px 0;border-bottom:1px solid var(--line);font-size:.94rem;display:flex;gap:12px;align-items:baseline}
+.plan.featured li{border-bottom-color:rgba(255,255,255,.25)}
+.plan li::before{content:"→";color:var(--red2);font-weight:700}
+.plan.featured li::before{color:#fff}
+.plan .btn{justify-content:center}
+.plan.featured .btn{background:#000}
+.plan.featured .btn:hover{background:#fff;color:#000}
+
+/* ---------- booking ---------- */
+#book{background:#000;overflow:hidden}
+.book-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,90px)}
+.book-left h2{font-family:var(--bebas);font-size:clamp(3.4rem,7.5vw,7.2rem);line-height:.88;text-transform:uppercase;margin:16px 0 24px}
+.book-left h2 .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
+.book-left>p{color:var(--grey);line-height:1.75;max-width:480px}
+.contact-rows{margin-top:38px;border-top:1px solid var(--line)}
+.contact-rows div{display:flex;justify-content:space-between;gap:20px;padding:18px 2px;border-bottom:1px solid var(--line);font-size:.96rem}
+.contact-rows .k{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--grey);padding-top:3px}
+.contact-rows .v{font-weight:700;text-align:right}
+.contact-rows .v a:hover{color:var(--red2)}
+.book-card{background:var(--panel);border:1px solid var(--line);padding:clamp(26px,3.4vw,44px);position:relative}
+.book-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
+.f-label{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--grey);display:block;margin:26px 0 12px;text-transform:uppercase}
+.f-label:first-child{margin-top:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.12em;border:1px solid var(--line);padding:11px 18px;transition:.25s;text-transform:uppercase}
+.pill:hover{border-color:#fff}
+.pill.sel{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+select,input[type=text],input[type=tel],input[type=date]{width:100%;background:#0a0a0a;border:1px solid var(--line);color:#fff;padding:15px 16px;font-family:var(--sans);font-size:.98rem;outline:none;transition:.25s;color-scheme:dark}
+select:focus,input:focus{border-color:var(--red)}
+.addon{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:.25s;user-select:none}
+.addon:hover{border-color:rgba(244,241,234,.5)}
+.addon input{appearance:none;width:19px;height:19px;border:1.5px solid var(--grey);flex:none;cursor:pointer;position:relative;background:transparent}
+.addon input:checked{background:var(--red);border-color:var(--red)}
+.addon input:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.addon .an{font-weight:600;font-size:.94rem;flex:1}
+.addon .ap{font-family:var(--mono);font-size:12px;color:var(--grey)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.estimate{margin-top:28px;background:#050505;border:1px dashed rgba(244,241,234,.3);padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.estimate .et{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--grey);line-height:2;text-transform:uppercase}
+.estimate .et b{color:#fff}
+.estimate .ev{font-family:var(--bebas);font-size:2.9rem;line-height:1;color:var(--red2)}
+.estimate .ev small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--grey);margin-top:5px}
+#bookSubmit{width:100%;justify-content:center;margin-top:24px}
+.f-err{display:none;margin-top:14px;color:var(--red2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;line-height:1.6}
+.f-err.show{display:block}
+.success-box{text-align:center;padding:26px 6px 10px;display:none}
+.success-box.show{display:block;animation:pop .5s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.success-box .tick{width:84px;height:84px;border-radius:50%;background:var(--red);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff}
+.success-box h3{font-family:var(--bebas);font-size:2.6rem;letter-spacing:.05em}
+.success-box p{color:var(--grey);line-height:1.7;margin:12px auto 6px;max-width:420px}
+.success-box .bid{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.24em;border:1px dashed var(--red);color:var(--red2);padding:11px 20px}
+.success-box .sline{font-family:var(--mono);font-size:11px;color:#d8d3c8;letter-spacing:.1em;margin-top:14px;line-height:1.9}
+
+/* ---------- testimonials ---------- */
+#stories{background:#0a0a0a;overflow:hidden}
+.testi-viewport{position:relative;min-height:320px}
+.testi-slide{position:absolute;inset:0;opacity:0;transform:translateX(60px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1);pointer-events:none;padding-right:10px}
+.testi-slide.active{opacity:1;transform:none;pointer-events:auto}
+.testi-slide .quote{font-family:var(--bebas);font-size:clamp(2rem,5vw,4.2rem);line-height:1.05;max-width:1000px;text-transform:uppercase}
+.testi-slide .quote em{font-style:normal;color:var(--red)}
+.testi-who{margin-top:30px;display:flex;align-items:center;gap:16px}
+.testi-who .av{width:52px;height:52px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--bebas);font-size:1.3rem;color:#fff}
+.testi-who .wn{font-weight:800}
+.testi-who .wc{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--grey);margin-top:3px}
+.testi-nav{display:flex;align-items:center;gap:18px;margin-top:44px}
+.t-arrow{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;font-size:18px;transition:.3s}
+.t-arrow:hover{background:var(--red);border-color:var(--red)}
+.t-dots{display:flex;gap:8px}
+.t-dots button{width:26px;height:3px;background:rgba(244,241,234,.25);transition:.3s}
+.t-dots button.on{background:var(--red);width:44px}
+.stars{color:var(--red2);letter-spacing:.3em;font-size:.9rem;margin-bottom:20px}
+
+/* ---------- faq ---------- */
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 4px;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:700;text-align:left;transition:.3s}
+.faq-q:hover{color:var(--red2)}
+.faq-q .fp{font-family:var(--mono);font-size:22px;color:var(--red);transition:.4s;flex:none}
+.faq-item.open .fp{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-a{max-height:260px}
+.faq-a p{color:var(--grey);line-height:1.75;padding:0 4px 28px;max-width:780px}
+
+/* ---------- CTA ---------- */
+.cta{min-height:96svh;display:flex;align-items:center;overflow:hidden;background:#000}
+.cta-bg{position:absolute;inset:0;z-index:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:.85}
+.cta-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#070707 0%,rgba(0,0,0,.45) 32%,rgba(0,0,0,.35) 60%,#070707 100%),linear-gradient(90deg,rgba(0,0,0,.75),transparent 60%)}
+.cta-inner{position:relative;z-index:2;padding:130px clamp(20px,5vw,72px);width:100%}
+.cta h2{font-family:var(--bebas);font-size:clamp(4rem,13vw,12rem);line-height:.88;text-transform:uppercase}
+.cta h2 .outline{color:transparent;-webkit-text-stroke:2.5px var(--white)}
+.cta p{color:#ddd8cd;max-width:520px;line-height:1.7;margin:24px 0 36px;font-size:1.05rem}
+
+/* ---------- footer ---------- */
+footer{background:#050505;border-top:1px solid var(--line);overflow:hidden}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:70px clamp(20px,5vw,72px) 50px}
+.foot-grid h4{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--red2);margin-bottom:20px}
+.foot-grid a,.foot-grid p{display:block;color:var(--grey);font-size:.94rem;line-height:2.1}
+.foot-grid a:hover{color:#fff}
+.foot-brand p{max-width:300px;line-height:1.7}
+#replayIntro{font-family:var(--mono);font-size:11px;letter-spacing:.22em;border:1px solid var(--line);padding:13px 20px;margin-top:22px;transition:.3s}
+#replayIntro:hover{border-color:var(--red);background:var(--red);color:#fff}
+.foot-giant{font-family:var(--bebas);font-size:clamp(4.5rem,15.5vw,16rem);line-height:.78;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.16);transform:translateY(28%);white-space:nowrap;user-select:none}
+.foot-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px clamp(20px,5vw,72px);border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--grey);position:relative;background:#050505}
+
+/* ---------- lightbox / speed pill ---------- */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:2500;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+#lightbox.open{display:flex}
+#lightbox img{max-height:78vh;max-width:min(1100px,94vw);object-fit:contain}
+#lbCaption{font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--grey);margin-top:20px;text-transform:uppercase}
+#lbCaption b{color:#fff}
+.lb-btns{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border:1px solid rgba(244,241,234,.4);border-radius:50%;font-size:20px;transition:.3s;background:rgba(0,0,0,.5)}
+.lb-btns:hover{background:var(--red)}
+#lbPrev{left:22px}#lbNext{right:22px}
+#lbClose{position:absolute;top:20px;right:24px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;border:1px solid rgba(244,241,234,.4);padding:12px 18px}
+#speedPill{position:fixed;right:18px;bottom:18px;z-index:900;font-family:var(--mono);font-size:11px;letter-spacing:.14em;background:rgba(0,0,0,.72);border:1px solid var(--line);padding:11px 16px;opacity:0;transition:opacity .4s;backdrop-filter:blur(8px)}
+#speedPill.show{opacity:1}
+#speedPill b{color:var(--red2);font-size:14px}
+
+/* ---------- responsive ---------- */
+/* ===== v4: Raipur section + trust tiles + whatsapp float ===== */
+.counters .cv.tfit{font-size:clamp(1.65rem,3.2vw,2.5rem);padding-top:.45em;letter-spacing:.02em}
+.raipur-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.area-card,.route-card{background:var(--panel);border:1px solid var(--line);padding:clamp(24px,3vw,38px)}
+.area-card h3,.route-card h3{font-family:var(--bebas);font-size:2rem;letter-spacing:.05em;margin-bottom:8px;text-transform:uppercase}
+.area-card .sub,.route-card .sub{color:var(--grey);font-size:.94rem;line-height:1.65;margin-bottom:20px}
+.area-result{margin-top:20px;border:1px solid var(--line);background:#050505;padding:6px 18px}
+.area-result .arow{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:.95rem}
+.area-result .arow:last-child{border-bottom:none}
+.area-result .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--grey);padding-top:3px}
+.area-result .v{font-weight:800;text-align:right}
+.area-result .v.red{color:var(--red2)}
+.area-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--grey);line-height:1.7;margin-top:14px}
+.area-card .btn{margin-top:18px}
+.route-step{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.route-step:last-of-type{border-bottom:none}
+.route-dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.route-step b{display:block;font-size:1rem}
+.route-step small{color:var(--grey);line-height:1.55;display:block;margin-top:3px}
+.landmark-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.landmark-chips span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;border:1px solid var(--line);padding:8px 13px;color:#d8d3c8;text-transform:uppercase}
+.raipur-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tip-card{border:1px solid var(--line);background:var(--panel);padding:30px 26px}
+.tip-card .tip-no{font-family:var(--bebas);font-size:2.6rem;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.45);line-height:1}
+.tip-card h3{font-family:var(--bebas);font-size:1.6rem;letter-spacing:.05em;margin:16px 0 10px;text-transform:uppercase}
+.tip-card p{color:var(--grey);line-height:1.65;font-size:.94rem}
+.tip-card .tip-price{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red2)}
+#waFloat{position:fixed;left:18px;bottom:18px;z-index:1200;background:#25d366;color:#052e16;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s,background .3s}
+#waFloat.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#waFloat:hover{transform:translateY(-3px);background:#1db954}
+@media(max-width:900px){.raipur-grid{grid-template-columns:1fr}.raipur-tips{grid-template-columns:1fr}}
+
+@media(max-width:1024px){
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .why{grid-template-columns:1fr}
+  .why-img{min-height:420px}
+  .book-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr;max-width:560px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-phone{display:none}
+  #burger{display:flex}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hero-stats div:nth-child(2){border-right:none}
+  .hero-stats div{border-bottom:1px solid var(--line)}
+  .hero-side{display:none}
+  .scroll-hint{display:none}
+  .service-head{grid-template-columns:44px 1fr auto}
+  .s-price{display:none}
+  .service-body-inner{grid-template-columns:1fr;padding-left:6px}
+  .service-body-inner .imgbox{min-height:210px}
+  .counters{grid-template-columns:repeat(2,1fr)}
+  .counters div:nth-child(2){border-right:none}
+  .counters div{border-bottom:1px solid var(--line)}
+  .f-row{grid-template-columns:1fr}
+  .brand-row{grid-template-columns:1fr auto}
+  .brand-row .bar{display:none}
+}
+@media(max-width:520px){
+  .nav-cta .btn{display:none}
+  .process-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr;grid-auto-rows:230px}
+  .gal-item.big,.gal-item.wide{grid-column:span 1;grid-row:span 1}
+  .foot-grid{grid-template-columns:1fr}
+  .step{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- film grain -->
+<svg class="grain" aria-hidden="true"><filter id="noiseF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#noiseF)"/></svg>
+<div id="progressBar"></div>
+<div id="cursorDot"></div><div id="cursorRing"></div>
+
+<!-- ============ INTRO ============ -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-word" id="introWord">TOTAL CAR&nbsp;TOTAL CAR&nbsp;TOTAL CAR</div>
+  <div class="intro-top"><b><em>006</em> TOTAL CAR</b><span>CARE WORKSHOP · RAIPUR</span><span>YOUR CAR, OUR CARE</span></div>
+  <div class="intro-stage" id="introStage">
+    <span class="speedline" style="top:34%;width:220px"></span>
+    <span class="speedline" style="top:44%;width:340px;animation-delay:.14s"></span>
+    <span class="speedline" style="top:56%;width:180px;animation-delay:.28s"></span>
+    <span class="speedline" style="top:64%;width:280px;animation-delay:.07s"></span>
+    <span class="speedline" style="top:74%;width:200px;animation-delay:.2s"></span>
+    <div id="introCarWrap">
+      <img class="ghost g2" src="assets/intro-car.jpg" alt="">
+      <img class="ghost g1" src="assets/intro-car.jpg" alt="">
+      <div class="headbeam"></div>
+      <img class="carimg" src="assets/intro-car.jpg" alt="Black sports car speeding across a black screen">
+    </div>
+    <div class="intro-road"></div>
+  </div>
+  <div class="intro-bottom">
+    <div class="speedo-box"><div class="num"><span id="speedoNum">000</span></div><div class="lbl">KM/H — LAUNCH</div></div>
+    <div class="intro-bar"><i id="introBarFill"></i></div>
+    <button id="skipIntro" type="button">SKIP INTRO →</button>
+  </div>
+  <div class="intro-flash"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav id="mainNav">
+  <a class="logo" href="#home"><em>006</em> TOTAL CAR<small>CARE WORKSHOP</small></a>
+  <div class="nav-links">
+    <a href="#services">SERVICES</a><a href="#process">PROCESS</a><a href="#gallery">GARAGE</a><a href="#pricing">PRICING</a><a href="#raipur">RAIPUR</a>
+  </div>
+  <div class="nav-cta">
+    <span class="nav-phone">WHATSAPP&nbsp; <b>+91 92382 68740</b></span>
+    <a class="btn" href="#book" style="padding:13px 24px">Book Service</a>
+    <button id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobileMenu">
+  <button id="closeMenu" type="button">CLOSE ✕</button>
+  <a href="#services">Services <small>01</small></a>
+  <a href="#process">Process <small>02</small></a>
+  <a href="#gallery">Garage <small>03</small></a>
+  <a href="#pricing">Pricing <small>04</small></a>
+  <a href="#book">Book Now <small>05</small></a>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="hero-bg"><img id="heroImg" src="assets/hero-porsche.jpg" alt="Black sports car in a dark studio" data-parallax="0.16"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <p class="eyebrow fade-item d1"><span class="dot"></span> One-Stop Solution For All Your Car Needs — Saddu, Raipur</p>
+    <h1>
+      <span class="line"><span>Your Car,</span></span>
+      <span class="line"><span class="outline">Our Care<span class="redword">.</span></span></span>
+    </h1>
+    <p class="hero-sub fade-item d2"><b>Performance &amp; perfection</b> at honest, affordable prices — engine diagnostic, AC repair, mechanical &amp; electrical work, denting-painting and complete detailing. One stop solution for <b>every car that rolls into Saddu, Raipur</b>.</p>
+    <div class="hero-btns fade-item d3">
+      <a class="btn" href="#book">Book a Service →</a>
+      <a class="btn ghostb" href="#services">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-side">SADDU · RAIPUR — NEAR AMBUJA MALL</div>
+  <a class="scroll-hint" href="#services" aria-label="Scroll down">↓</a>
+  <div class="hero-stats fade-item d3">
+    <div><div class="big">All<em>Cars</em></div><div class="small">Hatch · Sedan · SUV · Premium</div></div>
+    <div><div class="big">7<em>+</em> Services</div><div class="small">Under one roof</div></div>
+    <div><div class="big">Genuine<em>Parts</em></div><div class="small">Quality checked, always</div></div>
+    <div><div class="big">Affordable<em>★</em></div><div class="small">Honest prices · Happy customers</div></div>
+  </div>
+</header>
+
+<!-- marquee -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Engine Diagnostic <i>✦</i></span><span>AC Repair &amp; Service <i>✦</i></span><span>Mechanical Repair <i>✦</i></span><span>Electrical Work <i>✦</i></span><span>Denting &amp; Painting <i>✦</i></span><span>Car Wash &amp; Detailing <i>✦</i></span><span>Car Accessories <i>✦</i></span><span>Your Car, Our Care <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">01 — Our services</p>
+        <h2>One stop.<br><span class="outline">All care.</span> <span class="r">Done right.</span></h2>
+      </div>
+      <p class="sec-note">Straight from our visiting card — the complete care menu of 006 Total Car Care Workshop, with honest starting prices. Tap any service to open it.</p>
+    </div>
+
+    <div id="serviceList">
+      <article class="service open rv">
+        <button class="service-head" type="button">
+          <span class="s-num">/ 01</span>
+          <span><span class="s-title">Engine Diagnostic</span><span class="s-tags">Scanning · Fault Finding · Check-Up</span></span>
+          <span class="s-price">from <b>₹499</b></span><span class="s-plus">+</span>
+        </button>
+        <div class="service-body"><div class="service-body-inner">
+          <div class="imgbox"><img src="assets/diagnostic.jpg" alt="Engine diagnostic scanner connected to a car"></div>
+          <div><p>Engine ki har chhoti-badi problem, data ke saath pakdi jaati hai. Full-system scan se fault code, sensor health aur performance report milti hai — bina andaza, bina faltu kaam.</p>
+          <div class="chips"><span>Full-system scan</span><span>Fault codes</span><span>Sensor health</span><span>Performance report</span><span>All brands</span></div>
+          <a class="s-book" href="#book">BOOK THIS SERVICE →</a></div>
+        </div></div>
+      </article>
+
+<article class="service rv">
+        <button class="service-head" type="button">
+          <span class="s-num">/ 02</span>
+          <span><span class="s-title">AC Repair &amp; Service</span><span class="s-tags">Cooling · Gas Refill · Compressor</span></span>
+          <span class="s-price">from <b>₹1,499</b></span><span class="s-plus">+</span>
+        </button>
+        <div class="service-body"><div class="service-body-inner">
+          <div class="imgbox"><img src="assets/engine-mechanic.jpg" alt="Technician servicing a car engine bay"></div>
+          <div><p>Garmi me thandi hawa hi sukoon hai. AC cooling check, gas refill, compressor aur condenser repair — hamari AC service ke baad cabin thanda, tension zero.</p>
+          <div class="chips"><span>Cooling check</span><span>Gas refill</span><span>Compressor repair</span><span>Condenser service</span><span>Leak detection</span></div>
+          <a class="s-book" href="#book">BOOK THIS SERVICE →</a></div>
+        </div></div>
+      </article>
+
+<article class="service rv">
+        <button class="service-head" type="button">
+          <span class="s-num">/ 03</span>
+          <span><span class="s-title">Mechanical Repair</span><span class="s-tags">Engine · Clutch · Brakes · Suspension</span></span>
+          <span class="s-price">from <b>₹999</b></span><span class="s-plus">+</span>
+        </button>
+        <div class="service-body"><div class="service-body-inner">
+          <div class="imgbox"><img src="assets/mclaren-workshop.jpg" alt="Car raised on a workshop lift during mechanical repair"></div>
+          <div><p>Engine, clutch, brakes, suspension — har mechanical kaam expert technicians dwara, genuine spare parts ke saath. Kaam khatam, phir road-test — tabhi delivery.</p>
+          <div class="chips"><span>Engine work</span><span>Clutch &amp; brakes</span><span>Suspension</span><span>Genuine parts</span><span>Road-tested</span></div>
+          <a class="s-book" href="#book">BOOK THIS SERVICE →</a></div>
+        </div></div>
+      </article>
+
+<article class="service rv">
+        <button class="service-head" type="button">
+          <span class="s-num">/ 04</span>
+          <span><span class="s-title">Electrical Work</span><span class="s-tags">Battery · Wiring · Lights · Sensors</span></span>
+          <span class="s-price">from <b>₹499</b></span><span class="s-plus">+</span>
+        </button>
+        <div class="service-body"><div class="service-body-inner">
+          <div class="imgbox"><img src="assets/lift-supercar.jpg" alt="Car on a lift in a modern workshop"></div>
+          <div><p>Battery down, lights band, wiring fault ya sensor drama — electrical problems ka sahi ilaaj yahi milta hai. Sahi tool, sahi diagnosis, sahi bill.</p>
+          <div class="chips"><span>Battery service</span><span>Wiring repair</span><span>Lights &amp; fuses</span><span>Sensor faults</span><span>Alternator</span></div>
+          <a class="s-book" href="#book">BOOK THIS SERVICE →</a></div>
+        </div></div>
+      </article>
+
+<article class="service rv">
+        <button class="service-head" type="button">
+          <span class="s-num">/ 05</span>
+          <span><span class="s-title">Denting &amp; Painting</span><span class="s-tags">Denting · Panel Painting · Finish</span></span>
+          <span class="s-price">from <b>₹2,499</b></span><span class="s-plus">+</span>
+        </button>
+        <div class="service-body"><div class="service-body-inner">
+          <div class="imgbox"><img src="assets/red-car.jpg" alt="Red car with bonnet open in the workshop"></div>
+          <div><p>Thukkar ka dent ho ya purani paint ka dull look — denting, panel painting aur scratch repair se gaadi nayi jaisi chamkegi. Colour match ki poori guarantee.</p>
+          <div class="chips"><span>Dent removal</span><span>Panel painting</span><span>Scratch repair</span><span>Colour matching</span><span>Full body polish</span></div>
+          <a class="s-book" href="#book">BOOK THIS SERVICE →</a></div>
+        </div></div>
+      </article>
+
+<article class="service rv">
+        <button class="service-head" type="button">
+          <span class="s-num">/ 06</span>
+          <span><span class="s-title">Car Wash &amp; Detailing</span><span class="s-tags">Foam Wash · Interior · Polish</span></span>
+          <span class="s-price">from <b>₹499</b></span><span class="s-plus">+</span>
+        </button>
+        <div class="service-body"><div class="service-body-inner">
+          <div class="imgbox"><img src="assets/detailing.jpg" alt="Hand detailing and finish work"></div>
+          <div><p>Foam wash, interior cleaning, polishing aur wax — gaadi andar-bahar se fresh. Service ke baad wash free, detailing ke baad showroom wali chamak pakki.</p>
+          <div class="chips"><span>Foam wash &amp; vacuum</span><span>Interior cleaning</span><span>Polish &amp; wax</span><span>Dashboard shine</span><span>Tyre dressing</span></div>
+          <a class="s-book" href="#book">BOOK THIS SERVICE →</a></div>
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-bg"><img src="assets/amg-street.jpg" alt="Black premium car on a city street at night" data-parallax="0.12"></div>
+  <div class="manifesto-shade"></div>
+  <div class="manifesto-inner">
+    <p class="cap">THE 006 PROMISE</p>
+    <p id="manifestoText">Your car, our care — performance and perfection, genuine parts and honest prices, every single time.</p>
+    <p class="cap" style="color:var(--grey);margin-top:34px;margin-bottom:0">KEEP SCROLLING ↓ THE WORKSHOP AWAITS</p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">02 — How it works</p>
+        <h2>Broken to<br><span class="outline">born again</span> <span class="r">in 4 steps.</span></h2>
+      </div>
+      <p class="sec-note">Most jobs finish the same day. You get a live status update at every step — photos, findings and the final bill before you approve a rupee.</p>
+    </div>
+    <div class="process-grid">
+      <div class="step rv"><div class="no">01</div><h3>Book &amp; Drop</h3><p>Book online or call. Free pickup in Raipur city, or roll into the workshop yourself. Coffee's on us.</p><div class="time">⏱ 15 MIN BOOKING</div></div>
+      <div class="step rv" style="transition-delay:.1s"><div class="no">02</div><h3>Diagnose</h3><p>Full factory scan + 120-point health check. You get a photo report with honest fix-vs-wait advice.</p><div class="time">⏱ 60–90 MIN CHECK</div></div>
+      <div class="step rv" style="transition-delay:.2s"><div class="no">03</div><h3>Repair</h3><p>Genuine spare parts, proper tools and an expert technician on every job. Updates at every milestone.</p><div class="time">⏱ SAME–NEXT DAY</div></div>
+      <div class="step rv" style="transition-delay:.3s"><div class="no">04</div><h3>Road-Test</h3><p>Every car is road-tested, washed and quality-checked twice before handover. Keys back, grin guaranteed.</p><div class="time">⏱ 45 MIN FINAL QC</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY / WORKSHOP ============ -->
+<section class="sec" id="why" style="padding-top:20px">
+  <div class="wrap">
+    <div class="why">
+      <div class="why-img rv-l">
+        <div class="ph"><img src="assets/mclaren-workshop.jpg" alt="Technician servicing a car on a lift at the workshop" data-parallax="0.08"></div>
+        <div class="badge"><div class="t">ON THE FLOOR TODAY</div><div class="v">Complete car care — every brand, every model</div></div>
+      </div>
+      <div class="why-txt rv-r">
+        <p class="eyebrow">03 — Why 006 Total Car</p>
+        <h2>Your car,<br><span class="outline">our care.</span><br>Done perfectly.</h2>
+        <p>006 Total Car Care Workshop is Saddu's one-stop garage: expert technicians, genuine spare parts and affordable, honest pricing — for hatchbacks, sedans, SUVs and premium cars alike.</p>
+        <ul class="checklist">
+          <li><span>Expert Technicians<small>Trained, experienced hands on every car — chhoti car ho ya premium, kaam pakka.</small></span></li>
+          <li><span>Genuine Spare Parts<small>Quality-checked parts hi lagte hain — nakli maal workshop me aata hi nahi.</small></span></li>
+          <li><span>Affordable Prices<small>Kaam shuru karne se pehle sahi estimate. Bill me koi “extra kaam nikla” wala jhatka nahi.</small></span></li>
+          <li><span>Customer Satisfaction<small>Gaadi tabhi delivery hoti hai jab aap khush ho — wash, check aur road-test ke baad.</small></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="counters rv">
+      <div><div class="cv tfit">Expert</div><div class="cl">Technicians<br>on every job</div></div>
+      <div><div class="cv tfit">Genuine</div><div class="cl">Spare parts<br>quality checked</div></div>
+      <div><div class="cv tfit">Affordable</div><div class="cl">Prices<br>honest billing</div></div>
+      <div><div class="cv tfit">100%</div><div class="cl">Customer<br>satisfaction focus</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RAIPUR (hatke section for local drivers) ============ -->
+<section id="raipur" class="sec" style="background:#0a0a0a">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">04 — Raipur ke drivers ke liye</p>
+        <h2>Saddu se Bhilai tak,<br><span class="outline">gaadi ki care</span> <span class="r">ek jagah.</span></h2>
+      </div>
+      <p class="sec-note">Card wala address hi hamara workshop hai — Near Ambuja Mall, Behind Bihan Hospital, Saddu, Raipur. Vidhan Sabha Road aur Mowa Road, dono se seedha rasta. Apna area chuno, pickup ka time aur charge turant pata chalega.</p>
+    </div>
+
+    <div class="raipur-grid">
+      <div class="area-card rv-l">
+        <h3>Pickup Checker</h3>
+        <p class="sub">Raipur me kahin se bhi gaadi bhej do — pehle dekh lo pickup kitni der me aur kitne me hoga.</p>
+        <label class="f-label" for="areaSel" style="margin-top:0">Apna area select karo</label>
+        <select id="areaSel">
+          <option value="saddu">Saddu</option>
+          <option value="mowa">Mowa / Vidhan Sabha Road</option>
+          <option value="telibandha">Telibandha</option>
+          <option value="shankar">Shankar Nagar</option>
+          <option value="devendra">Devendra Nagar</option>
+          <option value="civil">Civil Lines / M.G. Road</option>
+          <option value="avanti">Avanti Vihar / Sunder Nagar</option>
+          <option value="kumhari">Kumhari</option>
+          <option value="bhilai">Bhilai</option>
+          <option value="durg">Durg</option>
+        </select>
+        <div class="area-result">
+          <div class="arow"><span class="k">AREA</span><span class="v" id="areaName">Saddu</span></div>
+          <div class="arow"><span class="k">PICKUP</span><span class="v" id="areaPickup">Free pickup &amp; drop</span></div>
+          <div class="arow"><span class="k">TIME</span><span class="v" id="areaTime">~10 min me pickup</span></div>
+          <div class="arow"><span class="k">CHARGE</span><span class="v red" id="areaCharge">₹0</span></div>
+        </div>
+        <p class="area-note">*Pickup charge approx hai — final charge booking call par confirm hoga. Paas wale areas me free pickup, door wale me nominal charge.</p>
+        <a class="btn" id="areaWa" href="https://wa.me/919238268740" target="_blank" rel="noopener">WhatsApp par Pickup Book Karo →</a>
+      </div>
+
+      <div class="route-card rv-r">
+        <h3>Workshop Tak Ka Rasta</h3>
+        <p class="sub">Visiting card ke peeche wale map se — seedha aur aasan rasta.</p>
+        <div class="route-step"><span class="route-dot">1</span><div><b>Vidhan Sabha Road / Mowa Road</b><small>Dono road aapas me milti hain — Saddu ki taraf badho.</small></div></div>
+        <div class="route-step"><span class="route-dot">2</span><div><b>Saddu Basti Turning</b><small>Turning se andar aate hi workshop ki taraf seedha rasta hai.</small></div></div>
+        <div class="route-step"><span class="route-dot">3</span><div><b>Ambuja Mall Ke Paas Se</b><small>Mall wali side se andar — Science Centre bhi isi taraf padta hai.</small></div></div>
+        <div class="route-step"><span class="route-dot">4</span><div><b>Behind Bihan Hospital, Saddu</b><small>Hospital ke peeche — yahi hai 006 Total Car Care Workshop.</small></div></div>
+        <div class="landmark-chips"><span>Ambuja Mall</span><span>Bihan Hospital</span><span>Vidhan Sabha Road</span><span>Mowa Road</span><span>Science Centre</span></div>
+        <a class="s-book" href="https://www.google.com/maps/search/?api=1&query=006%20Total%20Car%20Care%20Workshop%20Saddu%20Raipur" target="_blank" rel="noopener">GOOGLE MAPS PAR DIRECTIONS →</a>
+      </div>
+    </div>
+
+    <div class="raipur-tips">
+      <div class="tip-card rv"><div class="tip-no">01</div><h3>Raipur Ki Garmi, AC Ki Tension</h3><p>May–June ki dhoop me AC kaam chhod de to pareshaani pakki. Cooling check, gas refill aur compressor repair — cabin thanda, tension zero.</p><div class="tip-price">AC SERVICE · FROM ₹1,499</div></div>
+      <div class="tip-card rv" style="transition-delay:.12s"><div class="tip-no">02</div><h3>Baarish Se Pehle Taiyaari</h3><p>Monsoon me battery, wiper, lights aur brakes ki check sabse zaroori hoti hai. Electrical aur brake inspection ek hi visit me ho jata hai.</p><div class="tip-price">ELECTRICAL CHECK · FROM ₹499</div></div>
+      <div class="tip-card rv" style="transition-delay:.24s"><div class="tip-no">03</div><h3>Daily Bhilai–Durg Highway?</h3><p>Roz ka lamba run matlab suspension, alignment aur engine oil par extra dhyaan. Complete Care package me ye sab ek saath cover ho jata hai.</p><div class="tip-price">COMPLETE CARE · ₹5,999</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="sec" style="background:#0a0a0a">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">05 — Inside the garage</p>
+        <h2>Real cars.<br><span class="outline">Real work.</span></h2>
+      </div>
+      <p class="sec-note">No stock-room glamour — this is our floor, our lifts and the cars Raipur trusts us with. Click any photo to view it full-screen.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gal-item big rv" data-title="Premium car — ready for delivery" data-meta="After complete care"><img src="assets/amg-night.jpg" alt="Premium car at night after service"><figcaption><div><span class="gm">DELIVERY</span><span class="gt">Fresh after complete care</span></div><span class="gp">01</span></figcaption></figure>
+      <figure class="gal-item rv" data-title="Engine work in progress" data-meta="Expert technicians"><img src="assets/engine-mechanic.jpg" alt="Mechanic working on an engine"><figcaption><div><span class="gm">ENGINE BAY</span><span class="gt">Rebuild in progress</span></div><span class="gp">02</span></figcaption></figure>
+      <figure class="gal-item rv" data-title="Factory-level diagnostics" data-meta="Live data scan"><img src="assets/diagnostic.jpg" alt="Diagnostic scanner on an engine"><figcaption><div><span class="gm">DIAGNOSTICS</span><span class="gt">Live data scan</span></div><span class="gp">03</span></figcaption></figure>
+      <figure class="gal-item wide rv" data-title="On the lift — mechanical care" data-meta="Workshop bay · Saddu"><img src="assets/mclaren-workshop.jpg" alt="Car on a lift being serviced in the workshop"><figcaption><div><span class="gm">WORKSHOP BAY</span><span class="gt">On the workshop lift</span></div><span class="gp">04</span></figcaption></figure>
+      <figure class="gal-item rv" data-title="Detailing studio" data-meta="Wash · Polish · Shine"><img src="assets/detailing.jpg" alt="Detailing work being done by hand"><figcaption><div><span class="gm">DETAIL STUDIO</span><span class="gt">Detailing, by hand</span></div><span class="gp">05</span></figcaption></figure>
+      <figure class="gal-item rv" data-title="Full service bay" data-meta="Complete car care"><img src="assets/lift-supercar.jpg" alt="Car raised on a workshop lift"><figcaption><div><span class="gm">THE FLOOR</span><span class="gt">Full service bay</span></div><span class="gp">06</span></figcaption></figure>
+      <figure class="gal-item rv" data-title="Bonnet up — work in progress" data-meta="Careful, expert work"><img src="assets/red-car.jpg" alt="Red car with its bonnet open in the workshop"><figcaption><div><span class="gm">IN THE BAY</span><span class="gt">Bonnet up, kaam chal raha hai</span></div><span class="gp">07</span></figcaption></figure>
+      <figure class="gal-item rv" data-title="Paint correction &amp; polish" data-meta="Mirror finish"><img src="assets/polishing.jpg" alt="Polishing a dark luxury car hood"><figcaption><div><span class="gm">DETAIL STUDIO</span><span class="gt">Mirror-finish polish</span></div><span class="gp">08</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">06 — Service packages</p>
+        <h2>Pick your<br><span class="outline">poison.</span></h2>
+      </div>
+      <p class="sec-note">Fixed-price packages, billed exactly as quoted. Teeno packages affordable rakhe hain — card wali baat, sahi daam. Choose karo, booking me price turant set ho jayega.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan rv">
+        <div class="pname">BASIC CARE</div>
+        <div class="pprice"><small>₹</small>1,999</div>
+        <div class="ptime">Same-day · Har car ke liye</div>
+        <ul><li>Engine diagnostic scan</li><li>Engine oil &amp; filter check</li><li>AC cooling check</li><li>Foam car wash &amp; vacuum</li><li>Multi-point safety check</li></ul>
+        <button class="btn ghostb plan-btn" data-plan="Basic Care Package" type="button">Choose Basic</button>
+      </div>
+      <div class="plan featured rv" style="transition-delay:.12s">
+        <div class="ptag">MOST BOOKED</div>
+        <div class="pname">COMPLETE CARE</div>
+        <div class="pprice"><small>₹</small>5,999</div>
+        <div class="ptime">Same-day · Full one-stop care</div>
+        <ul><li>Everything in Basic Care</li><li>Mechanical &amp; electrical check</li><li>Brake &amp; suspension inspection</li><li>Interior cleaning &amp; polish</li><li>Genuine parts (as needed)</li><li>Road-test before delivery</li></ul>
+        <button class="btn plan-btn" data-plan="Complete Care Package" type="button">Choose Complete</button>
+      </div>
+      <div class="plan rv" style="transition-delay:.24s">
+        <div class="pname">PREMIUM SHINE</div>
+        <div class="pprice"><small>₹</small>9,999</div>
+        <div class="ptime">1–2 days · Nayi jaisi chamak</div>
+        <ul><li>Everything in Complete Care</li><li>Full denting &amp; painting care</li><li>Complete wash, wax &amp; detailing</li><li>Interior deep cleaning</li><li>Free pickup &amp; drop in Raipur</li></ul>
+        <button class="btn ghostb plan-btn" data-plan="Premium Shine Package" type="button">Choose Premium</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book" class="sec">
+  <div class="wrap book-grid">
+    <div class="book-left rv-l">
+      <p class="eyebrow">07 — Book a service</p>
+      <h2>Book your<br><span class="outline">care</span> slot.</h2>
+      <p>Tell us what your car needs. Yuvraj or Rahul will call you back within 15 minutes with a slot and an honest, affordable estimate.</p>
+      <div class="contact-rows">
+        <div><span class="k">CALL / WHATSAPP</span><span class="v">Yuvraj · <a href="tel:+919238268740">+91 92382 68740</a><br>Rahul · <a href="tel:+9198643038785">+91 86430 38785</a></span></div>
+        <div><span class="k">WORKSHOP</span><span class="v">Near Ambuja Mall, Behind Bihan Hospital,<br>Saddu, Raipur (C.G.)</span></div>
+        <div><span class="k">DIRECTIONS</span><span class="v"><a href="https://www.google.com/maps/search/?api=1&query=006%20Total%20Car%20Care%20Workshop%20Saddu%20Raipur" target="_blank" rel="noopener">Vidhan Sabha Road → Get Directions →</a></span></div>
+        <div><span class="k">HOURS</span><span class="v">Open 7 days · 9 AM – 9 PM<br>Call karke slot confirm karo</span></div>
+        <div><span class="k">ON WHATSAPP</span><span class="v"><a href="https://wa.me/919238268740?text=Hi%20006%20Total%20Car%20Care%20Workshop%2C%20I%20want%20to%20book%20a%20service." target="_blank" rel="noopener">Turant booking shuru karo →</a></span></div>
+      </div>
+    </div>
+
+    <div class="book-card rv-r">
+      <form id="bookForm" novalidate>
+        <span class="f-label">01 · What do you drive?</span>
+        <div class="pills" id="carPills">
+          <button type="button" class="pill sel" data-mult="1" data-type="Hatchback">Hatchback</button>
+          <button type="button" class="pill" data-mult="1.1" data-type="Sedan">Sedan</button>
+          <button type="button" class="pill" data-mult="1.3" data-type="SUV / MUV">SUV / MUV</button>
+          <button type="button" class="pill" data-mult="1.8" data-type="Premium / Luxury">Premium</button>
+        </div>
+
+        <label class="f-label" for="serviceSel">02 · Main service</label>
+        <select id="serviceSel">
+          <option value="1999" data-name="Basic Care Package">Basic Care Package — ₹1,999</option>
+          <option value="5999" data-name="Complete Care Package" selected>Complete Care Package — ₹5,999</option>
+          <option value="9999" data-name="Premium Shine Package">Premium Shine Package — ₹9,999</option>
+          <option value="499" data-name="Engine Diagnostic Only">Engine Diagnostic Only — ₹499</option>
+          <option value="1499" data-name="AC Repair &amp; Service">AC Repair &amp; Service — from ₹1,499</option>
+          <option value="2499" data-name="Denting &amp; Painting">Denting &amp; Painting — from ₹2,499/panel</option>
+          <option value="499" data-name="Car Wash &amp; Detailing">Car Wash &amp; Detailing — from ₹499</option>
+        </select>
+
+        <span class="f-label">03 · Add-ons (optional)</span>
+        <label class="addon"><input type="checkbox" class="addon-check" value="499" data-name="Foam wash &amp; interior cleaning"><span class="an">Foam wash &amp; interior cleaning</span><span class="ap">+ ₹499</span></label>
+        <label class="addon"><input type="checkbox" class="addon-check" value="1499" data-name="AC gas refill &amp; cooling service"><span class="an">AC gas refill &amp; cooling service</span><span class="ap">+ ₹1,499</span></label>
+        <label class="addon"><input type="checkbox" class="addon-check" value="2499" data-name="Denting &amp; painting (per panel)"><span class="an">Denting &amp; painting (per panel)</span><span class="ap">+ ₹2,499</span></label>
+        <label class="addon"><input type="checkbox" class="addon-check" value="299" data-name="Doorstep pickup &amp; drop (Raipur)"><span class="an">Doorstep pickup &amp; drop (Raipur)</span><span class="ap">+ ₹299</span></label>
+
+        <span class="f-label">04 · Your details</span>
+        <div class="f-row">
+          <input type="text" id="fName" placeholder="Your name *" autocomplete="name">
+          <input type="tel" id="fPhone" placeholder="Phone (10-digit) *" autocomplete="tel" maxlength="13">
+        </div>
+        <div class="f-row" style="margin-top:12px">
+          <input type="text" id="fCar" placeholder="Car model — e.g. Hyundai Creta / Maruti Swift">
+          <input type="date" id="fDate">
+        </div>
+
+        <div class="estimate">
+          <div class="et">Estimated total<br><b id="estTime">Ready in ~1 day</b><br><span id="estSummary" style="letter-spacing:.08em;text-transform:none">Complete Care Package · Hatchback</span></div>
+          <div class="ev">₹<span id="estTotal">5,999</span><small>FINAL QUOTE ON CALL</small></div>
+        </div>
+
+        <p class="f-err" id="formErr"></p>
+        <button class="btn" id="bookSubmit" type="submit">Confirm Booking →</button>
+      </form>
+
+      <div class="success-box" id="successBox">
+        <div class="tick">✓</div>
+        <h3>You're Booked In.</h3>
+        <p>Our service advisor will call you within 15 minutes (working hours) to confirm your slot and pickup time.</p>
+        <div class="bid" id="bookingId">BOOKING — TC-0000</div>
+        <div class="sline" id="successSummary"></div>
+        <div style="margin-top:26px"><button class="btn ghostb" id="bookAnother" type="button">Book Another Car</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="stories" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">08 — Owner stories</p>
+        <h2>Drivers<br><span class="outline">who came back.</span></h2>
+      </div>
+      <p class="sec-note">2,400+ five-star reviews. Here's what a few of them actually said.</p>
+    </div>
+    <div class="testi-viewport rv" id="testiViewport">
+      <div class="testi-slide active">
+        <div class="stars">★★★★★</div>
+        <p class="quote">“AC ne <em>May ki garmi</em> me jawab de diya tha. 006 ne same day repair kiya — genuine part, sahi bill, aur ab cooling ekdum perfect.”</p>
+        <div class="testi-who"><div class="av">RS</div><div><div class="wn">Rakesh Sharma</div><div class="wc">AC REPAIR &amp; SERVICE · SADDU</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p class="quote">“Der-to-der <em>denting-painting</em> karwaya tha, colour match hi nahi hua. Yahan panel bilkul gaadi ke rang me rang diya — nayi jaisi shine!”</p>
+        <div class="testi-who"><div class="av">PS</div><div><div class="wn">Priya Sahu</div><div class="wc">DENTING &amp; PAINTING · RAIPUR</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p class="quote">“Engine light baar-baar jal rahi thi. <em>Diagnostic scan</em> me asli fault pakda, faltu kharcha bacha liya. Team bahut honest hai.”</p>
+        <div class="testi-who"><div class="av">AM</div><div><div class="wn">Amit Mishra</div><div class="wc">ENGINE DIAGNOSTIC · MOWA ROAD</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="stars">★★★★★</div>
+        <p class="quote">“Complete Care package liya — service, AC check, wash, sab ek din me. <em>Daam bhi sahi, kaam bhi sahi.</em> Yuvraj bhaiya ko call kar lena!”</p>
+        <div class="testi-who"><div class="av">KS</div><div><div class="wn">Kavita Singh</div><div class="wc">COMPLETE CARE PACKAGE · RAIPUR</div></div></div>
+      </div>
+          </div>
+    <div class="testi-nav rv">
+      <button class="t-arrow" id="tPrev" type="button" aria-label="Previous story">←</button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-arrow" id="tNext" type="button" aria-label="Next story">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <p class="eyebrow">09 — Straight answers</p>
+        <h2>Before you<br><span class="outline">ask.</span></h2>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="faq-item open">
+        <button class="faq-q" type="button">How much will my repair actually cost?<span class="fp">+</span></button>
+        <div class="faq-a"><p>You'll get a photo-verified estimate on call before any work begins — and we never start without your approval. The price you approve is the price on the bill, barring any hidden damage we photograph and discuss with you first.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do you use genuine parts?<span class="fp">+</span></button>
+        <div class="faq-a"><p>Yes — OEM or OEM-grade (Brembo, Bosch, Mahle, Sachs and brand-original where it matters). Every part carries a 12-month warranty on parts and labour, and old parts are returned to you in the boot.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How long will my car be with you?<span class="fp">+</span></button>
+        <div class="faq-a"><p>Most services finish the same day. Engine diagnostic takes 30–60 minutes, Complete Care is same-day, and Premium Shine detailing takes 1–2 days. You'll get updates on call/WhatsApp at every milestone.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">My car broke down at night. Now what?<span class="fp">+</span></button>
+        <div class="faq-a"><p>Call or WhatsApp Yuvraj on +91 92382 68740 or Rahul on +91 86430 38785 — we'll guide you on the spot and arrange help fast, anywhere in Raipur. Workshop tak ka rasta: Vidhan Sabha Road se Saddu Basti turning, Ambuja Mall ke paas, Bihan Hospital ke peeche.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Will servicing with you void my warranty?<span class="fp">+</span></button>
+        <div class="faq-a"><p>No. We service to factory schedule with manufacturer-spec parts and fluids, and document everything — stamp, invoice and digital service record — so your warranty stays intact.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="cta-bg"><img src="assets/intro-car.jpg" alt="" data-parallax="0.1" style="object-fit:contain;object-position:center 72%"></div>
+  <div class="cta-shade"></div>
+  <div class="cta-inner rv">
+    <p class="eyebrow">No more breakdowns. No more guesswork.</p>
+    <h2>Your car.<br><span class="outline">Our care.</span></h2>
+    <p>Performance &amp; perfection, at prices that make sense. Book in 15 minutes — pickup, service and a fresh wash included.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#book">Book a Service →</a>
+      <a class="btn ghostb" href="tel:+919238268740">☎ +91 92382 68740</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#home"><em>006</em> TOTAL CAR<small>CARE WORKSHOP</small></a>
+      <p style="margin-top:18px">One stop solution for all your car needs — performance &amp; perfection, genuine parts and affordable prices. Near Ambuja Mall, Saddu, Raipur.</p>
+      <button id="replayIntro" type="button">↺ REPLAY INTRO</button>
+    </div>
+    <div><h4>SERVICES</h4><a href="#services">Engine &amp; Performance</a><a href="#services">Diagnostics</a><a href="#services">Brakes &amp; Suspension</a><a href="#services">Transmission</a><a href="#services">Detailing &amp; Ceramic</a></div>
+    <div><h4>STUDIO</h4><a href="#process">How it works</a><a href="#gallery">Inside the garage</a><a href="#pricing">Packages</a><a href="#stories">Owner stories</a><a href="#book">Book a service</a></div>
+    <div><h4>VISIT US</h4><p>Near Ambuja Mall,<br>Behind Bihan Hospital, Saddu<br>Raipur (C.G.)<br><br>Yuvraj · <a href="tel:+919238268740" style="display:inline;color:#f4f1ea">+91 92382 68740</a><br>Rahul · <a href="tel:+9198643038785" style="display:inline;color:#f4f1ea">+91 86430 38785</a><br><br><a href="https://www.google.com/maps/search/?api=1&query=006%20Total%20Car%20Care%20Workshop%20Saddu%20Raipur" target="_blank" rel="noopener" style="display:inline;color:#ff2b1f">Get Directions →</a></p></div>
+  </div>
+  <div class="foot-giant" aria-hidden="true">006 TOTAL CAR</div>
+  <div class="foot-bar"><span>© 2026 006 TOTAL CAR CARE WORKSHOP · RAIPUR (C.G.)</span><span>YOUR CAR · OUR CARE</span></div>
+</footer>
+
+<a id="waFloat" href="https://wa.me/919238268740?text=Hi%20006%20Total%20Car%20Care%20Workshop%2C%20I%20want%20to%20book%20a%20service." target="_blank" rel="noopener">☎ WhatsApp par Book Karo</a>
+
+<!-- lightbox -->
+<div id="lightbox" role="dialog" aria-label="Photo viewer">
+  <button id="lbClose" type="button">CLOSE ✕</button>
+  <button class="lb-btns" id="lbPrev" type="button" aria-label="Previous photo">←</button>
+  <img id="lbImg" src="" alt="">
+  <div id="lbCaption"></div>
+  <button class="lb-btns" id="lbNext" type="button" aria-label="Next photo">→</button>
+</div>
+
+<div id="speedPill"><b id="scrollSpeed">0</b> KM/H · SCROLL SPEED</div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,c)=> (c||document).querySelector(s);
+const $$=(s,c)=> Array.from((c||document).querySelectorAll(s));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- INTRO : car launches left → right ---------- */
+const intro=$('#intro'), carWrap=$('#introCarWrap'), stage=$('#introStage'),
+      speedo=$('#speedoNum'), barFill=$('#introBarFill'), introWord=$('#introWord');
+let introDone=false, introRAF=null;
+
+function preload(src){return new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src;});}
+
+function finishIntro(){
+  if(introDone) return; introDone=true;
+  if(introRAF) cancelAnimationFrame(introRAF);
+  intro.classList.add('flash');
+  document.body.classList.remove('locked');
+  document.body.classList.add('loaded');
+  setTimeout(()=>{ intro.classList.add('done'); },260);
+  setTimeout(()=>{ intro.style.display='none'; },1350);
+}
+function playIntro(){
+  intro.style.display='flex'; intro.classList.remove('done','flash');
+  document.body.classList.add('locked'); document.body.classList.remove('loaded');
+  introDone=false; stage.classList.add('run');
+  const W=window.innerWidth, carW=carWrap.offsetWidth||900;
+  const startX=-carW-120, endX=W+160, DURATION=reduceMotion?60:1900;
+  let t0=null, lastX=startX, lastT=performance.now();
+  const ease=t=>t*t*(0.4+0.6*t); /* accelerates hard off the line */
+  function frame(now){
+    if(introDone) return;
+    if(!t0){t0=now;lastT=now;}
+    const p=Math.min((now-t0)/DURATION,1);
+    const x=startX+(endX-startX)*ease(p);
+    carWrap.style.transform='translate3d('+x+'px,0,0)';
+    introWord.style.transform='translate('+(40-x*0.12)+'px,-50%)';
+    const dt=Math.max(now-lastT,1);
+    const vel=Math.abs(x-lastX)/dt*1000; /* px/s */
+    const kmh=Math.min(Math.round(vel/9.5),312);
+    speedo.textContent=String(kmh).padStart(3,'0');
+    speedo.parentElement.classList.toggle('red',kmh>200);
+    barFill.style.width=(p*100)+'%';
+    lastX=x; lastT=now;
+    if(p<1){ introRAF=requestAnimationFrame(frame); }
+    else{ speedo.textContent='312'; setTimeout(finishIntro,120); }
+  }
+  introRAF=requestAnimationFrame(frame);
+}
+$('#skipIntro').addEventListener('click',finishIntro);
+document.addEventListener('keydown',e=>{ if(!introDone && (e.key==='Enter'||e.key===' ')){ /* keep simple: skip on Escape */ } if(e.key==='Escape'&&!introDone) finishIntro(); });
+
+Promise.race([preload('assets/intro-car.jpg'), new Promise(r=>setTimeout(r,1400))])
+  .then(()=> setTimeout(playIntro, reduceMotion?0:250));
+
+/* replay from footer */
+$('#replayIntro').addEventListener('click',()=>{ window.scrollTo({top:0,behavior:'instant'}); setTimeout(playIntro,60); });
+
+/* ---------- NAV ---------- */
+const nav=$('#mainNav');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled', window.scrollY>40); },{passive:true});
+const mm=$('#mobileMenu');
+$('#burger').addEventListener('click',()=>mm.classList.add('open'));
+$('#closeMenu').addEventListener('click',()=>mm.classList.remove('open'));
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+$$('.hero-stats div').forEach((el,i)=>{ el.classList.add('rv'); el.style.transitionDelay=(i*0.1)+'s'; io.observe(el); });
+
+/* ---------- COUNTERS ---------- */
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    const target=+e.target.dataset.count, t0=performance.now(), dur=1800;
+    (function tick(now){
+      const p=Math.min((now-t0)/dur,1), ease=1-Math.pow(1-p,3);
+      e.target.textContent=Math.round(target*ease).toLocaleString('en-IN');
+      if(p<1) requestAnimationFrame(tick);
+    })(t0);
+  });
+},{threshold:0.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- PARALLAX + PROGRESS + SCROLL SPEED ---------- */
+const parEls=$$('[data-parallax]');
+const prog=$('#progressBar'), pill=$('#speedPill'), sSpeed=$('#scrollSpeed');
+let lastY=window.scrollY, lastYT=performance.now(), smoothV=0;
+function onScroll(){
+  const y=window.scrollY, now=performance.now();
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?(y/h*100):0)+'%';
+  const dt=Math.max(now-lastYT,1);
+  const v=Math.abs(y-lastY)/dt*1000;
+  smoothV+= (v-smoothV)*0.12;
+  lastY=y; lastYT=now;
+  const kmh=Math.min(Math.round(smoothV/6),284);
+  sSpeed.textContent=kmh;
+  pill.classList.toggle('show', kmh>28 && document.body.classList.contains('loaded'));
+  const wf=$('#waFloat'); if(wf) wf.classList.toggle('show', y>window.innerHeight*0.65);
+  parEls.forEach(el=>{
+    const r=el.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight) return;
+    const speed=parseFloat(el.dataset.parallax)||0.1;
+    const off=(r.top+r.height/2-window.innerHeight/2)*-speed;
+    el.style.transform='translateY('+off.toFixed(1)+'px)';
+  });
+  updateManifesto();
+}
+let ticking=false;
+window.addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{onScroll();ticking=false;}); } },{passive:true});
+
+/* ---------- MANIFESTO word scrub ---------- */
+const man=$('#manifesto'), manText=$('#manifestoText');
+const redWords=['care','perfection,','genuine','honest'];
+manText.innerHTML=manText.textContent.trim().split(/\s+/).map(w=>{
+  const clean=w.toLowerCase().replace(/[^a-z,]/g,'');
+  return '<span class="w'+(redWords.includes(clean)?' rd':'')+'">'+w+'</span>';
+}).join(' ');
+const words=$$('#manifestoText .w');
+function updateManifesto(){
+  const r=man.getBoundingClientRect();
+  const total=window.innerHeight*1.15;
+  const p=Math.min(Math.max((window.innerHeight*0.82-r.top)/total,0),1);
+  const n=Math.round(p*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on', i<n));
+}
+
+/* ---------- SERVICES accordion ---------- */
+$$('.service-head').forEach(head=>{
+  head.addEventListener('click',()=>{
+    const item=head.parentElement, was=item.classList.contains('open');
+    $$('.service').forEach(s=>s.classList.remove('open'));
+    if(!was) item.classList.add('open');
+  });
+});
+
+/* ---------- FAQ ---------- */
+$$('.faq-q').forEach(q=>q.addEventListener('click',()=>{
+  const item=q.parentElement, was=item.classList.contains('open');
+  $$('.faq-item').forEach(f=>f.classList.remove('open'));
+  if(!was) item.classList.add('open');
+}));
+
+/* ---------- GALLERY lightbox ---------- */
+const galItems=$$('.gal-item'), lb=$('#lightbox'), lbImg=$('#lbImg'), lbCap=$('#lbCaption');
+let lbIdx=0;
+function openLb(i){
+  lbIdx=(i+galItems.length)%galItems.length;
+  const it=galItems[lbIdx], img=it.querySelector('img');
+  lbImg.src=img.src; lbImg.alt=img.alt;
+  lbCap.innerHTML='<b>'+it.dataset.title+'</b> &nbsp;·&nbsp; '+it.dataset.meta+' &nbsp;·&nbsp; '+(lbIdx+1)+' / '+galItems.length;
+  lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+galItems.forEach((it,i)=>it.addEventListener('click',()=>openLb(i)));
+$('#lbClose').addEventListener('click',closeLb);
+$('#lbPrev').addEventListener('click',e=>{e.stopPropagation();openLb(lbIdx-1);});
+$('#lbNext').addEventListener('click',e=>{e.stopPropagation();openLb(lbIdx+1);});
+lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLb();
+  if(e.key==='ArrowLeft') openLb(lbIdx-1);
+  if(e.key==='ArrowRight') openLb(lbIdx+1);
+});
+
+/* ---------- TESTIMONIALS ---------- */
+const slides=$$('.testi-slide'), dotsBox=$('#tDots');
+let tIdx=0, tTimer=null;
+slides.forEach((_,i)=>{
+  const b=document.createElement('button'); b.type='button';
+  b.setAttribute('aria-label','Show story '+(i+1));
+  if(i===0) b.classList.add('on');
+  b.addEventListener('click',()=>{ goTesti(i); restartTesti(); });
+  dotsBox.appendChild(b);
+});
+const dots=$$('#tDots button');
+function goTesti(i){
+  tIdx=(i+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===tIdx));
+  dots.forEach((d,k)=>d.classList.toggle('on',k===tIdx));
+}
+function restartTesti(){ clearInterval(tTimer); tTimer=setInterval(()=>goTesti(tIdx+1),5200); }
+$('#tPrev').addEventListener('click',()=>{goTesti(tIdx-1);restartTesti();});
+$('#tNext').addEventListener('click',()=>{goTesti(tIdx+1);restartTesti();});
+restartTesti();
+
+/* ---------- BOOKING calculator ---------- */
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+let carMult=1, carType='Sedan / Hatchback';
+const serviceSel=$('#serviceSel');
+function calc(){
+  const base=+serviceSel.value;
+  const name=serviceSel.options[serviceSel.selectedIndex].dataset.name;
+  let addons=0; const names=[];
+  $$('.addon-check').forEach(c=>{ if(c.checked){ addons+=+c.value; names.push(c.dataset.name);} });
+  const total=base*carMult+addons;
+  $('#estTotal').textContent=Math.round(total).toLocaleString('en-IN');
+  const days = base>=9999?2: base>=1999?1:0;
+  $('#estTime').textContent = days===0? 'Ready in ~2 hours' : days===1? 'Ready in ~1 day' : 'Ready in ~2 days';
+  $('#estSummary').textContent=name+' · '+carType+(names.length?' · +'+names.join(', '):'');
+  return {total,name,names};
+}
+$$('#carPills .pill').forEach(p=>p.addEventListener('click',()=>{
+  $$('#carPills .pill').forEach(x=>x.classList.remove('sel'));
+  p.classList.add('sel'); carMult=+p.dataset.mult; carType=p.dataset.type; calc();
+}));
+serviceSel.addEventListener('change',calc);
+$$('.addon-check').forEach(c=>c.addEventListener('change',calc));
+const fmtDate=v=>{ if(!v) return 'Next available slot'; const d=new Date(v+'T00:00:00'); return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); };
+$('#fDate').min=new Date().toISOString().split('T')[0];
+calc();
+
+/* pricing buttons → prefill booking */
+$$('.plan-btn').forEach(b=>b.addEventListener('click',()=>{
+  const label=b.dataset.plan;
+  Array.from(serviceSel.options).forEach(o=>{ if(label.startsWith(o.dataset.name.split(' ')[0])||o.dataset.name===label.split(' —')[0]) serviceSel.value=o.value; });
+  calc();
+  document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}));
+
+/* submit */
+$('#bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim(), phone=$('#fPhone').value.replace(/\D/g,'');
+  const err=$('#formErr');
+  if(name.length<2){ err.textContent='⚠ Please enter your name so we know whose car to pamper.'; err.classList.add('show'); $('#fName').focus(); return; }
+  if(phone.length<10){ err.textContent='⚠ Please enter a valid 10-digit mobile number — that\'s where your updates land.'; err.classList.add('show'); $('#fPhone').focus(); return; }
+  err.classList.remove('show');
+  const est=calc();
+  const id='TC-'+Math.floor(1000+Math.random()*9000)+'-'+new Date().getFullYear().toString().slice(2);
+  $('#bookingId').textContent='BOOKING — '+id;
+  $('#successSummary').innerHTML=
+    'HELLO, <b style="color:#fff">'+name.toUpperCase()+'</b> · '+est.name.toUpperCase()+
+    ($$('#fCar')[0].value.trim()? '<br>CAR: '+$('#fCar').value.trim().toUpperCase():'')+
+    '<br>DATE: '+fmtDate($('#fDate').value).toUpperCase()+
+    '<br>ESTIMATE: '+inr(est.total)+' · '+carType.toUpperCase();
+  $('#bookForm').style.display='none';
+  $('#successBox').classList.add('show');
+});
+$('#bookAnother').addEventListener('click',()=>{
+  $('#bookForm').reset(); $('#successBox').classList.remove('show');
+  $('#bookForm').style.display='block'; calc();
+});
+
+/* ---------- Raipur area pickup checker ---------- */
+const areaData={
+  saddu:{name:'Saddu',pickup:'Free pickup & drop',time:'~10 min me pickup',charge:'₹0'},
+  mowa:{name:'Mowa / Vidhan Sabha Road',pickup:'Free pickup & drop',time:'~15 min me pickup',charge:'₹0'},
+  telibandha:{name:'Telibandha',pickup:'Pickup available hai',time:'~20–25 min me pickup',charge:'₹199'},
+  shankar:{name:'Shankar Nagar',pickup:'Pickup available hai',time:'~20 min me pickup',charge:'₹199'},
+  devendra:{name:'Devendra Nagar',pickup:'Pickup available hai',time:'~25 min me pickup',charge:'₹199'},
+  civil:{name:'Civil Lines / M.G. Road',pickup:'Pickup available hai',time:'~25 min me pickup',charge:'₹299'},
+  avanti:{name:'Avanti Vihar / Sunder Nagar',pickup:'Pickup available hai',time:'~30 min me pickup',charge:'₹299'},
+  kumhari:{name:'Kumhari',pickup:'Pickup available hai',time:'~40 min me pickup',charge:'₹399'},
+  bhilai:{name:'Bhilai',pickup:'Pickup available hai (slot par)',time:'~60–75 min me pickup',charge:'₹499'},
+  durg:{name:'Durg',pickup:'Pickup available hai (slot par)',time:'~60 min me pickup',charge:'₹499'}
+};
+const areaSel=$('#areaSel');
+if(areaSel){
+  function showArea(key){
+    const a=areaData[key]; if(!a) return;
+    $('#areaName').textContent=a.name;
+    $('#areaPickup').textContent=a.pickup;
+    $('#areaTime').textContent=a.time;
+    $('#areaCharge').textContent=a.charge;
+    $('#areaWa').href='https://wa.me/919238268740?text='+encodeURIComponent('Hi 006 Total Car Care Workshop, main '+a.name+' se hoon. Mujhe car service ke liye pickup chahiye.');
+  }
+  areaSel.addEventListener('change',()=>showArea(areaSel.value));
+  showArea(areaSel.value);
+}
+
+/* ---------- custom cursor ---------- */
+const dot=$('#cursorDot'), ring=$('#cursorRing');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+window.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+(function cursorLoop(){
+  rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(cursorLoop);
+})();
+$$('a,button,.gal-item,.pill,.addon,.brand-row,select,input').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('grow'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('grow'));
+});
+
+/* ---------- duplicate marquee for seamless loop ---------- */
+const track=$('#marqueeTrack'); track.innerHTML+=track.innerHTML;
+
+window.addEventListener('load',onScroll);
+onScroll();
+})();
+</script>
+</body>
+</html>
